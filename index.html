@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Grade Calculator</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <h1>გამარჯობა!</h1>
+
+        <p class="welcome">
+            მოდი გავიგოთ შენი ნიშანი
+        </p>
+
+        <form id="gradeForm">
+
+            <label for="studentName">
+                შეიყვანე შენი სახელი
+            </label>
+
+            <input
+                type="text"
+                id="studentName"
+                placeholder="მაგ: მარიამი"
+                required
+            >
+
+            <label for="studentScore">
+                შეიყვანე შენი ქულა
+            </label>
+
+            <input
+                type="text"
+                id="studentScore"
+                placeholder="მაგ: 85"
+                inputmode="numeric"
+                required
+            >
+
+            <button type="submit">
+                გაიგე შენი შეფასება
+            </button>
+
+        </form>
+
+        <p id="errorMessage"></p>
+
+        <section id="result" class="result hidden">
+
+            <h2>შენი შედეგი</h2>
+
+            <p>გამარჯობა: <span id="resultName"></span></p>
+
+            <p>შენი ქულა არის: <span id="resultScore"></span></p>
+
+            <p>შენი შეფასება: <span id="resultGrade"></span></p>
+
+            <p>ჩაბარების სტატუსი: <span id="resultStatus"></span></p>
+
+            <p>შეტყობინება: <span id="resultMessage"></span></p>
+
+        </section>
+
+    </main>
+
+    <script src="grade.js"></script>
+
+</body>
+</html>
