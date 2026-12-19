@@ -4,6 +4,10 @@ const form = document.getElementById("gradeForm");
 const errorMessage = document.getElementById("errorMessage");
 const result = document.getElementById("result");
 
+function showError(message) {
+    errorMessage.textContent = message;
+    result.classList.add("hidden");
+}
 // ფორმის მონაცემების მიღება
 form.addEventListener("submit", function(event) {
 
@@ -16,32 +20,28 @@ form.addEventListener("submit", function(event) {
     const input = document.getElementById("studentScore").value.trim();
 
     // სახელის ვალიდაცია
-    if (!/^[a-zA-Zა-ჰ\s]+$/.test(name) || name === "") {
-        errorMessage.textContent = "გთხოვ, შეიყვანე სახელი მხოლოდ ასოებით!";
-        result.classList.add("hidden");
-        return;
-    }
+if (!/^[a-zA-Zა-ჰ\s]+$/.test(name) || name === "") {
+    showError("გთხოვ, შეიყვანე სახელი მხოლოდ ასოებით!");
+    return;
+}
 
-    // ქულის ვალიდაცია
-    if (!/^-?\d+(\.\d+)?$/.test(input)) {
-        errorMessage.textContent = "გთხოვ, შეიყვანე ქულა მხოლოდ ციფრებით!";
-        result.classList.add("hidden");
-        return;
-    }
+// ქულის ვალიდაცია
+if (!/^-?\d+(\.\d+)?$/.test(input)) {
+    showError("გთხოვ, შეიყვანე ქულა მხოლოდ ციფრებით!");
+    return;
+}
 
-    // String-ის Number-ად გარდაქმნა
-   const numericScore = Number(input);
+// String-ის Number-ად გარდაქმნა
+const numericScore = Number(input);
 
 if (numericScore > 100 || numericScore < 0) {
-    errorMessage.textContent = "ქულა უნდა იყოს 0-დან 100-მდე!";
-    result.classList.add("hidden");
+    showError("ქულა უნდა იყოს 0-დან 100-მდე!");
     return;
 }
 
 const score = Math.round(numericScore);
 
-    errorMessage.textContent = "";
-
+errorMessage.textContent = "";
     let grade;
 
     // მესამე ნაბიჯი - შეფასების განსაზღვრა
