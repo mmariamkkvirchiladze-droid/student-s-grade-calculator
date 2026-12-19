@@ -23,20 +23,22 @@ form.addEventListener("submit", function(event) {
     }
 
     // ქულის ვალიდაცია
-    if (!/^-?\d+$/.test(input)) {
+    if (!/^-?\d+(\.\d+)?$/.test(input)) {
         errorMessage.textContent = "გთხოვ, შეიყვანე ქულა მხოლოდ ციფრებით!";
         result.classList.add("hidden");
         return;
     }
 
     // String-ის Number-ად გარდაქმნა
-    const score = Number(input);
+   const numericScore = Number(input);
 
-    if (score > 100 || score < 0) {
-        errorMessage.textContent = "ქულა უნდა იყოს 0-დან 100-მდე!";
-        result.classList.add("hidden");
-        return;
-    }
+if (numericScore > 100 || numericScore < 0) {
+    errorMessage.textContent = "ქულა უნდა იყოს 0-დან 100-მდე!";
+    result.classList.add("hidden");
+    return;
+}
+
+const score = Math.round(numericScore);
 
     errorMessage.textContent = "";
 
