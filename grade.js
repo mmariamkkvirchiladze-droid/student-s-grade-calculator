@@ -23,7 +23,7 @@ form.addEventListener("submit", function(event) {
     }
 
     // ქულის ვალიდაცია
-    if (!/^\d+$/.test(input)) {
+    if (!/^-?\d+$/.test(input)) {
         errorMessage.textContent = "გთხოვ, შეიყვანე ქულა მხოლოდ ციფრებით!";
         result.classList.add("hidden");
         return;
